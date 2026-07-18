@@ -1,4 +1,14 @@
-const projects = [
+type Project = {
+  num: string
+  name: string
+  cat: string
+  desc: string
+  tags: string[]
+  year: string
+  link?: string
+}
+
+const projects: Project[] = [
   {
     num: '01',
     name: 'KaiBlu Parenting Companion',
@@ -11,8 +21,8 @@ const projects = [
     num: '02',
     name: 'KaiBlu Platform',
     cat: 'Web — Product Marketplace',
-    desc: 'Full-stack studio site and app marketplace. Next.js 15 App Router, Supabase Auth with RLS, admin dashboard, Framer Motion animations. Deployed via Vercel with v2 → main CI/CD pipeline.',
-    tags: ['Next.js 15', 'TypeScript', 'Supabase', 'Tailwind v4', 'Vercel'],
+    desc: 'Full-stack studio site and app marketplace. Next.js App Router, Supabase Auth with RLS, admin dashboard, Framer Motion animations. Deployed via Vercel with v2 → main CI/CD pipeline.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind v4', 'Vercel'],
     year: '2025',
   },
   {
@@ -28,15 +38,16 @@ const projects = [
     name: 'Concrete Quality Assessor',
     cat: 'Web — Client Work',
     desc: 'Production website for a Cape Town construction business. Static blog, WhatsApp and Facebook contact integration, navy/gold brand identity. Resolved pnpm supply chain trust issue mid-build.',
-    tags: ['Next.js 15', 'pnpm', 'Tailwind CSS', 'Vercel'],
+    tags: ['Next.js', 'pnpm', 'Tailwind CSS', 'Vercel'],
     year: '2026',
+    link: 'https://concrete-quality-assessor.vercel.app/',
   },
   {
     num: '05',
     name: 'GlitterGlow by Kris',
     cat: 'Web — Client Work',
     desc: 'Full-stack booking and business management platform for a Cape Town nail salon. Multi-step booking form with real-time availablity, PayFast deposit payments, automated confirmation emails, and Google Calendar sync. Admin dashboard with live bookings, clent records,revenue stats, and PDF invoice generation. All business settings editable without touching code.',
-    tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Vercel', 'PayFast', 'Resend', 'Google Calendar API',],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'PayFast', 'Resend', 'Google Calendar API'],
     year: '2026',
   },
   {
@@ -46,6 +57,16 @@ const projects = [
     desc: 'Full-stack booking platform for a Cape Town bin cleaning business. Customers submit booking requests that land in a Supabase database. The owner manages all bookings through a custom admin dashboard — approving or declining requests — which triggers automated confirmation emails to customers via Resend. Built to replace a manual WhatsApp-only workflow.',
     tags: ['Next.js', 'Supabase', 'Resend', 'Tailwind'],
     year: '2026',
+    link: 'https://binfresh-sigma.vercel.app/',
+  },
+  {
+    num: '07',
+    name: 'Kaiblu Rewards',
+    cat: 'Web — SaaS Product',
+    desc: "Multi-tenant QR-code digital loyalty card platform for local businesses — cafés, salons, and beyond. Staff scan a customer's unique code to log a visit; customers track tiered reward progress on their own branded, no-login card page. Row-level-security-enforced tenant isolation, automated birthday rewards via Resend, owner-configurable branding, and a full staff/reward-rule management dashboard. Replaces paper stamp cards with something a business can run entirely themselves.",
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind v4', 'Resend', 'Vercel'],
+    year: '2026',
+    link: 'https://reward.kaiblu.co.za',
   },
 ]
 
@@ -59,14 +80,22 @@ export default function Work() {
           <br />
           <em>projects</em>
         </h2>
-        <span className="work-count">04 projects</span>
+        <span className="work-count">{String(projects.length).padStart(2, '0')} projects</span>
       </div>
       <div className="proj-list reveal">
         {projects.map((p) => (
           <div key={p.num} className="proj">
             <span className="proj-num">{p.num}</span>
             <div className="proj-main">
-              <div className="proj-name">{p.name}</div>
+              <div className="proj-name">
+                {p.link ? (
+                  <a href={p.link} target="_blank" rel="noopener noreferrer">
+                    {p.name} <span className="proj-link-arrow">↗</span>
+                  </a>
+                ) : (
+                  p.name
+                )}
+              </div>
               <div className="proj-cat">{p.cat}</div>
             </div>
             <div className="proj-desc">{p.desc}</div>

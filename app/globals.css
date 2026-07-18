@@ -357,6 +357,12 @@ section { padding: 120px 48px; }
   transition: color 0.2s;
 }
 .proj:hover .proj-name { color: var(--accent); }
+.proj-name a { color: inherit; text-decoration: none; }
+.proj-link-arrow {
+  font-size: 0.6em; display: inline-block;
+  transition: transform 0.2s; opacity: 0.7;
+}
+.proj-name a:hover .proj-link-arrow { transform: translate(3px, -3px); opacity: 1; }
 .proj-cat {
   font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--accent2); font-weight: 500;
