@@ -13,7 +13,7 @@ const projects: Project[] = [
     num: '01',
     name: 'KaiBlu Parenting Companion',
     cat: 'Mobile — iOS / Android / PWA',
-    desc: 'AI-powered parenting assistant delivering evidence-based guidance from WHO, AAP, and NHS. Free tier + R89/month premium via RevenueCat. POPIA/COPPA compliant with full Apple-approved onboarding flow.',
+    desc: 'AI-powered parenting assistant delivering evidence-based guidance from WHO, AAP, and NHS. In development, not live.',
     tags: ['Expo', 'Claude AI', 'Supabase', 'RevenueCat', 'EAS Build'],
     year: '2024–25',
   },
@@ -58,15 +58,6 @@ const projects: Project[] = [
     tags: ['Next.js', 'Supabase', 'Resend', 'Tailwind'],
     year: '2026',
     link: 'https://binfresh-sigma.vercel.app/',
-  },
-  {
-    num: '07',
-    name: 'Kaiblu Rewards',
-    cat: 'Web — SaaS Product',
-    desc: "Multi-tenant QR-code digital loyalty card platform for local businesses — cafés, salons, and beyond. Staff scan a customer's unique code to log a visit; customers track tiered reward progress on their own branded, no-login card page. Row-level-security-enforced tenant isolation, automated birthday rewards via Resend, owner-configurable branding, and a full staff/reward-rule management dashboard. Replaces paper stamp cards with something a business can run entirely themselves.",
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind v4', 'Resend', 'Vercel'],
-    year: '2026',
-    link: 'https://reward.kaiblu.co.za',
   },
 ]
 
