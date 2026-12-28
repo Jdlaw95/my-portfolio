@@ -1,8 +1,8 @@
 const links = [
   {
     label: 'Email',
-    val: 'kaiblu26@gmail.com',
-    href: 'mailto:kaiblu26@gmail.com',
+    val: 'studio@kaiblu.co.za',
+    href: 'mailto:studio@kaiblu.co.za',
   },
   {
     label: 'LinkedIn',
