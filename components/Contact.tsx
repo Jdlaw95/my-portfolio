@@ -10,11 +10,6 @@ const links = [
     href: 'https://www.linkedin.com/in/jason-lawrence-9a0743133',
   },
   {
-    label: 'GitHub',
-    val: 'github.com/Jdlaw95',
-    href: 'https://github.com/Jdlaw95',
-  },
-  {
     label: 'Studio',
     val: 'kaiblu.co.za',
     href: 'https://kaiblu.co.za',
